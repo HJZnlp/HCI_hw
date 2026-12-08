@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.0",
+  "data_origin": "synthetic",
+  "profiles": [
+    {
+      "schema_version": "2.0",
+      "profile_id": "prof_a",
+      "profile_version": "1.0-sample",
+      "profile_path": "knowledge/profiles/prof_a.json",
+      "evidence_path": "knowledge/evidence/prof_a.jsonl",
+      "source_index_path": "knowledge/source_indexes/prof_a.json",
+      "rule_count": 1,
+      "evidence_record_count": 1
+    },
+    {
+      "schema_version": "2.0",
+      "profile_id": "prof_b",
+      "profile_version": "1.0-sample",
+      "profile_path": "knowledge/profiles/prof_b.json",
+      "evidence_path": "knowledge/evidence/prof_b.jsonl",
+      "source_index_path": "knowledge/source_indexes/prof_b.json",
+      "rule_count": 1,
+      "evidence_record_count": 1
+    }
+  ]
+}

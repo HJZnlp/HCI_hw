@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "request_id",
+    "profile_id",
+    "profile_version",
+    "document_version",
+    "document_text",
+    "selection"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "profile_id": {
+      "enum": [
+        "prof_a",
+        "prof_b"
+      ]
+    },
+    "profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "document_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "start_utf16",
+        "end_utf16",
+        "text"
+      ],
+      "properties": {
+        "start_utf16": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_utf16": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+.env*
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+*.log
+*api_key*
+*api-key*
+*api.txt
+*.pem

@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0",
+  "profile_id": "prof_a",
+  "sources": [
+    {
+      "source_id": "sample",
+      "file_path": "Invented teaching example"
+    }
+  ]
+}

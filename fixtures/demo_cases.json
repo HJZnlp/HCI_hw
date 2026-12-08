@@ -1,0 +1,127 @@
+[
+  {
+    "case_id": "operational_constraint",
+    "data_origin": "synthetic",
+    "description": "Invented demonstration input, not historical professor evidence.",
+    "request": {
+      "request_id": "demo-operational_constraint",
+      "profile_id": "prof_b",
+      "profile_version": "1.0-sample",
+      "document_version": 1,
+      "document_text": "In this retrieval stage, k counts the document sentences included in each premise. We set k=5 as the lower bound.",
+      "selection": {
+        "start_utf16": 83,
+        "end_utf16": 113,
+        "text": "We set k=5 as the lower bound."
+      }
+    },
+    "suggested_rule_ids": [
+      "LP-R001"
+    ],
+    "expected_properties": [
+      "Explain the minimum number of document sentences if revising.",
+      "Keep the value 5 and do not change the procedure."
+    ],
+    "exact_output_required": false
+  },
+  {
+    "case_id": "aggregation_operand",
+    "data_origin": "synthetic",
+    "description": "Invented demonstration input, not historical professor evidence.",
+    "request": {
+      "request_id": "demo-aggregation_operand",
+      "profile_id": "prof_a",
+      "profile_version": "1.0-sample",
+      "document_version": 1,
+      "document_text": "Each sentence receives a binary annotation. We average these per-sentence labels for each summary. Mean aggregation correlates with the global label.",
+      "selection": {
+        "start_utf16": 99,
+        "end_utf16": 149,
+        "text": "Mean aggregation correlates with the global label."
+      }
+    },
+    "suggested_rule_ids": [
+      "JZ-R004"
+    ],
+    "expected_properties": [
+      "Clarify what is being averaged if needed.",
+      "Do not invent a coefficient, stronger correlation or weighted/unweighted distinction."
+    ],
+    "exact_output_required": false
+  },
+  {
+    "case_id": "missing_context",
+    "data_origin": "synthetic",
+    "description": "Invented demonstration input, not historical professor evidence.",
+    "request": {
+      "request_id": "demo-missing_context",
+      "profile_id": "prof_b",
+      "profile_version": "1.0-sample",
+      "document_version": 1,
+      "document_text": "We use k as the minimum.",
+      "selection": {
+        "start_utf16": 0,
+        "end_utf16": 24,
+        "text": "We use k as the minimum."
+      }
+    },
+    "suggested_rule_ids": [
+      "LP-R001"
+    ],
+    "expected_properties": [
+      "Return needs_context when the counted object and meaning of k are unknown.",
+      "Keep revised_text exactly equal to the selection."
+    ],
+    "exact_output_required": false
+  },
+  {
+    "case_id": "already_clear",
+    "data_origin": "synthetic",
+    "description": "Invented demonstration input, not historical professor evidence.",
+    "request": {
+      "request_id": "demo-already_clear",
+      "profile_id": "prof_a",
+      "profile_version": "1.0-sample",
+      "document_version": 1,
+      "document_text": "We evaluated the model on the held-out test set.",
+      "selection": {
+        "start_utf16": 0,
+        "end_utf16": 48,
+        "text": "We evaluated the model on the held-out test set."
+      }
+    },
+    "suggested_rule_ids": [
+      "JZ-R004"
+    ],
+    "expected_properties": [
+      "no_change is a valid outcome; do not force personalization.",
+      "Do not invent results or a different split."
+    ],
+    "exact_output_required": false
+  },
+  {
+    "case_id": "unicode_offsets",
+    "data_origin": "synthetic",
+    "description": "Invented demonstration input, not historical professor evidence.",
+    "request": {
+      "request_id": "demo-unicode_offsets",
+      "profile_id": "prof_b",
+      "profile_version": "1.0-sample",
+      "document_version": 1,
+      "document_text": "\ud83e\uddea Study notes. Here k counts retrieved abstracts. We require k=4.",
+      "selection": {
+        "start_utf16": 51,
+        "end_utf16": 66,
+        "text": "We require k=4."
+      }
+    },
+    "suggested_rule_ids": [
+      "LP-R001"
+    ],
+    "expected_properties": [
+      "UTF-16 offsets must remain correct after the emoji.",
+      "If clarifying, k counts abstracts, not the document sentences in the historical paper."
+    ],
+    "exact_output_required": false
+  }
+]

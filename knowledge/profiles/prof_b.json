@@ -1,0 +1,33 @@
+{
+  "profile_id": "prof_b",
+  "profile_version": "1.0-sample",
+  "schema_version": "2.0",
+  "display_name": "Prof P",
+  "data_origin": "synthetic",
+  "review_status": "candidate",
+  "style_summary": "Explain a threshold using its unit or counted object. Ask the author for missing definitions.",
+  "limitations": [
+    "Illustrative teaching material."
+  ],
+  "suggested_sentence_rule_ids": [
+    "LP-R001"
+  ],
+  "rules": [
+    {
+      "rule_id": "LP-R001",
+      "title": "Define what a threshold counts",
+      "instruction": "Explain a threshold using its unit or counted object. Ask the author for missing definitions.",
+      "scope": "general_principle",
+      "review_status": "candidate",
+      "applies_when": [
+        "The reader needs to know what the measurement represents."
+      ],
+      "do_not_apply_when": [
+        "The selected wording already gives the relevant detail."
+      ],
+      "supporting_evidence_ids": [
+        "LP-C901"
+      ]
+    }
+  ]
+}

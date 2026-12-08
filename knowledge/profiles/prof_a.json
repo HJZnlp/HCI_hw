@@ -1,0 +1,33 @@
+{
+  "profile_id": "prof_a",
+  "profile_version": "1.0-sample",
+  "schema_version": "2.0",
+  "display_name": "Prof Z",
+  "data_origin": "synthetic",
+  "review_status": "candidate",
+  "style_summary": "Name the observations that enter the mean when the surrounding draft identifies them.",
+  "limitations": [
+    "Illustrative teaching material."
+  ],
+  "suggested_sentence_rule_ids": [
+    "JZ-R004"
+  ],
+  "rules": [
+    {
+      "rule_id": "JZ-R004",
+      "title": "Name the quantity being averaged",
+      "instruction": "Name the observations that enter the mean when the surrounding draft identifies them.",
+      "scope": "general_principle",
+      "review_status": "candidate",
+      "applies_when": [
+        "The reader needs to know what the measurement represents."
+      ],
+      "do_not_apply_when": [
+        "The selected wording already gives the relevant detail."
+      ],
+      "supporting_evidence_ids": [
+        "JZ-D901"
+      ]
+    }
+  ]
+}

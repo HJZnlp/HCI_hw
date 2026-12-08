@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile_id",
+    "profile_version",
+    "display_name",
+    "data_origin",
+    "review_status",
+    "style_summary",
+    "limitations",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "profile_id": {
+      "enum": [
+        "prof_a",
+        "prof_b"
+      ]
+    },
+    "profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "data_origin": {
+      "enum": [
+        "real",
+        "synthetic",
+        "mixed"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "candidate",
+        "approved",
+        "rejected"
+      ]
+    },
+    "style_summary": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "title",
+          "instruction",
+          "applies_when",
+          "do_not_apply_when",
+          "scope",
+          "review_status",
+          "supporting_evidence_ids"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^(JZ|LP)-R[0-9]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "general_principle",
+              "reviewer_preference",
+              "paper_specific",
+              "uncertain"
+            ]
+          },
+          "review_status": {
+            "enum": [
+              "candidate",
+              "approved",
+              "rejected"
+            ]
+          },
+          "applies_when": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "do_not_apply_when": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supporting_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

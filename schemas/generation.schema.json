@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "revised",
+        "no_change",
+        "needs_context"
+      ]
+    },
+    "revised_text": {
+      "type": "string"
+    },
+    "applied_rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explanation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "status",
+    "revised_text",
+    "applied_rule_ids",
+    "explanation",
+    "warnings",
+    "missing_information"
+  ],
+  "additionalProperties": false
+}

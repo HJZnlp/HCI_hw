@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Writing desk · Revision Memory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="wordmark" href="#desk" aria-label="Revision Memory writing desk"><span class="brand-glyph" aria-hidden="true">¶</span>Revision <i>Memory</i></a>
+      <nav aria-label="Workspace">
+        <button type="button" class="nav-link" id="desk-nav" aria-current="page">Writing desk</button>
+        <button type="button" class="nav-link" id="library-nav" disabled>Reviewer library</button>
+      </nav>
+      <span class="provider" id="provider"><span class="dot" aria-hidden="true"></span><span id="provider-text">Locked</span></span>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <form class="access" id="access-form">
+      <div><strong>Unlock your workspace</strong><p>Enter the app token from your private session.</p></div>
+      <div class="access-controls"><label for="token" class="sr">App token</label><input id="token" name="app-token" type="password" placeholder="App token" autocomplete="off" spellcheck="false" required><button type="submit" id="unlock">Unlock</button></div>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+    </form>
+
+    <section id="desk" aria-labelledby="desk-title">
+      <div class="page-heading desk-heading">
+        <div><h1 id="desk-title">Writing desk</h1><p>Revise a passage with guidance from a reviewer’s past edits.</p></div>
+        <div id="status-wrap" hidden>
+          <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true" data-tone="neutral">
+            <span class="status-symbol" aria-hidden="true"></span>
+            <span class="status-label">Status</span>
+            <span id="status-message"></span>
+          </div>
+        </div>
+      </div>
+      <div class="workbench">
+        <section class="panel manuscript" aria-labelledby="draft-title">
+          <header class="panel-head">
+            <h2 id="draft-title"><label for="draft">Your draft</label></h2>
+            <div class="head-actions"><button type="button" class="plain" id="copy-draft" disabled>Copy draft</button><button type="button" class="plain" id="clear" disabled>Clear</button></div>
+          </header>
+          <div class="document-area">
+            <p class="sample-label" id="sample-label" hidden></p>
+            <textarea id="draft" aria-describedby="draft-help" placeholder="Paste your paragraph here…" spellcheck="false"></textarea>
+            <div class="document-footer"><span id="word-count">0 words</span><button type="button" class="plain undo" id="undo" disabled><span aria-hidden="true">↶</span> Undo last change</button></div>
+          </div>
+          <div class="selection-area">
+            <div class="label-row"><h3>Selected passage</h3><span id="selection-count"></span></div>
+            <p id="selection-preview" class="selection-preview placeholder">Highlight a sentence or passage in your draft.</p>
+            <span class="sr" id="draft-help">Use your mouse or Shift and the arrow keys to select text. Your selection remains available when you move to the reviewer or polish button.</span>
+          </div>
+          <div class="draft-controls">
+            <div class="field"><label for="reviewer">Reviewer</label><select id="reviewer" disabled><option>Unlock to choose</option></select></div>
+            <button type="button" class="primary" id="polish" disabled>Polish selection</button>
+          </div>
+        </section>
+        <section class="panel review" aria-labelledby="review-title">
+          <header class="review-head"><h2 id="review-title">Revision notes</h2><span id="result-reviewer"></span></header>
+          <div id="result-content" class="result-content"></div>
+        </section>
+      </div>
+
+    </section>
+
+    <section id="library" aria-labelledby="library-title" hidden>
+      <div class="page-heading">
+        <div><h1 id="library-title">Reviewer library</h1><p>Explore writing rules and synthetic examples for each profile.</p></div>
+        <button type="button" class="outlined" id="open-demo" disabled><span aria-hidden="true" class="book-icon"></span>Load demo</button>
+      </div>
+      <div class="panel library-panel">
+        <header class="library-head"><div class="field"><label for="library-reviewer">Reviewer</label><select id="library-reviewer"></select></div><p class="library-summary" id="library-summary"></p></header>
+        <details class="library-notes">
+          <summary>About the evidence and your text</summary>
+          <p>This edition illustrates candidate rules with synthetic edits and review comments.<span id="version"></span></p>
+          <p id="data-flow">Live suggestions use your selection, nearby context and applicable rules. Historical excerpts stay local.</p>
+        </details>
+        <div class="library-filter"><div class="segments" aria-label="Library content"><button id="show-rules" type="button" aria-pressed="true">Rules</button><button id="show-evidence" type="button" aria-pressed="false">Evidence</button></div><label class="sr" for="library-search">Filter records</label><input type="search" id="library-search" placeholder="Filter by title or ID"></div>
+        <div id="library-list" class="library-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-title"><h2 id="demo-title">Load a demo</h2><button class="icon-button" aria-label="Close demo chooser" value="cancel">×</button></div>
+      <p>Choose a synthetic manuscript passage to try in the writing desk.</p>
+      <label for="demo-case">Sample passage</label><select id="demo-case"></select>
+      <p class="dialog-detail" id="demo-description"></p>
+      <p class="notice" id="demo-replace" hidden>Loading this sample will replace the current draft.</p>
+      <div class="dialog-actions"><button value="cancel" class="outlined">Cancel</button><button value="load" class="primary">Load passage</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title"><form method="dialog" class="dialog-body">
+    <h2 id="clear-title">Clear this draft?</h2><p>This removes the draft, current suggestion and undo history from this tab.</p>
+    <div class="dialog-actions"><button value="cancel" class="outlined" autofocus>Keep draft</button><button value="clear" class="primary">Clear draft</button></div>
+  </form></dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-title"><form method="dialog" class="dialog-body">
+    <h2 id="copy-title">Copy text manually</h2><p>Clipboard access is unavailable. Use your keyboard to copy the selected text.</p>
+    <label class="sr" for="copy-text">Text to copy</label><textarea id="copy-text" readonly></textarea><div class="dialog-actions"><button class="outlined">Close</button></div>
+  </form></dialog>
+</body>
+</html>

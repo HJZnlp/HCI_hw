@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "profile_id",
+    "evidence_type",
+    "before_text",
+    "after_text",
+    "comment_text",
+    "review_status",
+    "runtime"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^(JZ-[DNS]|LP-[ELC])[0-9]{3}$"
+    },
+    "profile_id": {
+      "enum": [
+        "prof_a",
+        "prof_b"
+      ]
+    },
+    "evidence_type": {
+      "enum": [
+        "revision_pair",
+        "review_comment"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "candidate",
+        "approved",
+        "rejected"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "whole_pair_fewshot_eligible",
+        "use"
+      ],
+      "properties": {
+        "whole_pair_fewshot_eligible": {
+          "type": "boolean"
+        },
+        "use": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "revision_pair"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "before_source",
+          "after_source"
+        ],
+        "properties": {
+          "before_text": {
+            "type": "string"
+          },
+          "after_text": {
+            "type": "string"
+          },
+          "comment_text": {
+            "type": "null"
+          },
+          "before_source": {
+            "type": "object"
+          },
+          "after_source": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "review_comment"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "occurrences",
+          "observed_outcome"
+        ],
+        "properties": {
+          "before_text": {
+            "type": "null"
+          },
+          "after_text": {
+            "type": "null"
+          },
+          "comment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1
+          },
+          "observed_outcome": {
+            "const": "not_observed"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}
